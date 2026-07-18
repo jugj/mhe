@@ -5,6 +5,7 @@ namespace PlatformerController2D.Runtime.Scripts.Input
 {
     public class MovementLogic
     {
+        
         private readonly PlayerControllerStats _stats;
     
         public MovementLogic(PlayerControllerStats stats)
@@ -29,9 +30,11 @@ namespace PlatformerController2D.Runtime.Scripts.Input
 
 
 
+
     [System.Serializable]
     public class MovementSettings
     {
+        
         [Header("Movement Mode")]
         [Tooltip("Walk: ходьба по умолчанию, зажать клавишу для бега\nRun: бег по умолчанию, зажать клавишу для ходьбы")]
         public MovementMode defaultMovementMode = MovementMode.Run;
@@ -45,4 +48,5 @@ namespace PlatformerController2D.Runtime.Scripts.Input
         [Tooltip("Бег по умолчанию, зажать клавишу для ходьбы")]
         Run
     }
+
 }
