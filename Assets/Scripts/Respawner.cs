@@ -17,6 +17,7 @@ public class Respawner : MonoBehaviour
 
     void SpawnSpieler(){
         Vector2 spawnPunkt = new Vector2(x_spawn_pos, y_spawn_pos);
+        
     }
 
     // Start is called before the first frame update
