@@ -2,6 +2,7 @@ using PlatformerController2D.Runtime.Scripts.Input;
 using PlatformerController2D.Runtime.Scripts.PhysicalModules;
 using PlatformerController2D.Runtime.Scripts.StateMachine.PlayerStateMachine.StateMachineFactory;
 using PlatformerController2D.Runtime.Scripts.Systems;
+using System.Collections;
 using UnityEngine;
 
 namespace PlatformerController2D.Runtime.Scripts.Player
@@ -18,7 +19,9 @@ namespace PlatformerController2D.Runtime.Scripts.Player
 		[SerializeField] private Animator animator;
 	
 		[SerializeField] private Transform transformForTurn;
-
+		private Coroutine _slidingCoroutine;
+		private float _normalWalkDeceleration = 150f;
+		private float _normalRunDeceleration = 150f;
 		private AnimationController _animationController;
 		private TurnChecker _turnChecker;
 		private PlayerTimerRegistry _playerTimerRegistry;
@@ -33,6 +36,7 @@ namespace PlatformerController2D.Runtime.Scripts.Player
 	
 		private void Awake()
 		{
+
 			_turnChecker = new TurnChecker(transformForTurn);
 		
 			collisionsChecker.IsFacingRight = () => _turnChecker.IsFacingRight; 
@@ -89,6 +93,32 @@ namespace PlatformerController2D.Runtime.Scripts.Player
 		{
 			_playerTimerRegistry.UpdateAll();
 		}
+
+		public void ActivateSliding(float duration)
+{
+if (_slidingCoroutine != null)
+{
+StopCoroutine(_slidingCoroutine);
+}
+_slidingCoroutine = StartCoroutine(SlidingRoutine(duration));
+}
+private IEnumerator SlidingRoutine(float duration)
+{
+float originalWalkDeceleration = playerControllerStats.WalkDeceleration;
+float originalRunDeceleration = playerControllerStats.RunDeceleration;
+playerControllerStats.WalkDeceleration = 2f;
+playerControllerStats.RunDeceleration = 2f;
+yield return new WaitForSecondsRealtime(duration);
+playerControllerStats.WalkDeceleration = originalWalkDeceleration;
+playerControllerStats.RunDeceleration = originalRunDeceleration;
+_slidingCoroutine = null;
+}
+
+private void OnDisable()
+{
+playerControllerStats.WalkDeceleration = _normalWalkDeceleration;
+playerControllerStats.RunDeceleration = _normalRunDeceleration;
+}
 	
 	}
 }

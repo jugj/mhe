@@ -1,25 +1,23 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
 using TMPro;
 using UnityEngine;
 
-public class timer : MonoBehaviour
+public class Timer : MonoBehaviour
 {
-public TextMeshProUGUI timerText;
+[SerializeField] private TextMeshProUGUI timerText;
 private float timeLeft = 10f;
-private bool running = true;
-void Update()
+private void Update()
 {
-if (!running)
-return;
 timeLeft -= Time.deltaTime;
-if (timeLeft <= 0)
-{
-timeLeft = 0;
-running = false;
-}
+timeLeft = Mathf.Max(timeLeft, 0f);
 int seconds = Mathf.FloorToInt(timeLeft);
-int hundredths = Mathf.FloorToInt((timeLeft - seconds) * 100);
+int hundredths = Mathf.FloorToInt((timeLeft - seconds) * 100f);
 timerText.text = $"{seconds}.{hundredths:00}";
+}
+public void ResetTimer()
+{
+timeLeft = 10f;
 }
 }
