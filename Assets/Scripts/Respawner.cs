@@ -10,6 +10,15 @@ public class Respawner : MonoBehaviour
     [SerializeField]
     float x_spawn_pos = -8f;
 
+    [SerializeField]
+    GameObject spieler_active;
+    [SerializeField]
+    GameObject spielerModell;
+
+    void SpawnSpieler(){
+        Vector2 spawnPunkt = new Vector2(x_spawn_pos, y_spawn_pos);
+    }
+
     // Start is called before the first frame update
     void Start()
     {
