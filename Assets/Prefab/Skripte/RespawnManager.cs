@@ -35,5 +35,13 @@ playerRigidbody.angularVelocity = 0f;
 player.transform.position = spawnPoint.position;
 Physics2D.SyncTransforms();
 Debug.Log("Respawn ausgeführt");
+ClockPickup[] clocks = FindObjectsByType<ClockPickup>(
+FindObjectsInactive.Include,
+FindObjectsSortMode.None
+);
+foreach (ClockPickup clock in clocks)
+{
+clock.RespawnClock();
+}
 }
 }
